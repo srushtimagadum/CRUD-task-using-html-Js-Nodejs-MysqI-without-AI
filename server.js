@@ -13,13 +13,19 @@ const db = mysql.createConnection({
   database: "crudtasks",
 });
 
-function sendSuccess(res, statusCode, message) {
-  return res.status(statusCode).json({
+function sendSuccess(res, statusCode, message, data) {
+  const response = {
     success: true,
     status: "success",
     statusCode,
     message,
-  });
+  };
+
+  if (data !== undefined) {
+    response.data = data;
+  }
+
+  return res.status(statusCode).json(response);
 }
 
 function sendError(res, statusCode, message) {
@@ -83,6 +89,20 @@ app.post("/register", (req, res) => {
       return sendSuccess(res, 201, "User registered successfully.");
     },
   );
+});
+
+app.get("/users", (req, res) => {
+  const selectSql =
+    "SELECT firstName, lastName, emailId FROM users ORDER BY firstName, lastName";
+
+  db.query(selectSql, (error, rows) => {
+    if (error) {
+      console.error("User retrieval database error:", error.message);
+      return sendError(res, 500, "Unable to retrieve users.");
+    }
+
+    return sendSuccess(res, 200, "Users retrieved successfully.", rows);
+  });
 });
 
 app.use((req, res) => {
