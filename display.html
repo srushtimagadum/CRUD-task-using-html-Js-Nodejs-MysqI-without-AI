@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display & Popup Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+    button { margin: 5px; padding: 8px 14px; cursor: pointer; }
+    #output { margin-top: 15px; padding: 12px; border: 1px solid #ccc; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Output & Popup Practice</h2>
+
+  <!-- Buttons to test each method -->
+  <button onclick="useTextContent()">1. textContent</button>
+  <button onclick="useInnerHTML()">2. innerHTML</button>
+  <button onclick="useConsole()">3. console.log()</button>
+  <button onclick="useAlert()">4. alert()</button>
+  <button onclick="useConfirm()">5. confirm()</button>
+  <button onclick="usePrompt()">6. prompt()</button>
+  <button onclick="customDisplay('Hello from custom display()!')">7. Custom display()</button>
+  <button onclick="useDocumentWrite()">8. document.write()</button>
+
+  <!-- Area where webpage output appears -->
+  <div id="output">Output will appear here...</div>
+
+  <script>
+    // 1. textContent (Best for plain text)
+    function useTextContent() {
+      document.getElementById("output").textContent = "Displayed using textContent!";
+    }
+
+    // 2. innerHTML (Renders HTML tags inside text)
+    function useInnerHTML() {
+      document.getElementById("output").innerHTML = "Displayed with <b>Bold</b> and <i>Italic</i> HTML!";
+    }
+
+    // 3. console.log() (Press F12 -> Console tab to see this)
+    function useConsole() {
+      console.log("Hello! This message is inside the browser console.");
+      document.getElementById("output").textContent = "Check your Browser Console (Press F12)!";
+    }
+
+    // 4. alert() (Simple popup message)
+    function useAlert() {
+      alert("This is an alert() popup box!");
+    }
+
+    // 5. confirm() (Returns true for OK, false for Cancel)
+    function useConfirm() {
+      const choice = confirm("Do you want to continue?");
+      if (choice) {
+        document.getElementById("output").textContent = "You clicked OK (true).";
+      } else {
+        document.getElementById("output").textContent = "You clicked Cancel (false).";
+      }
+    }
+
+    // 6. prompt() (Takes text input from the user)
+    function usePrompt() {
+      const name = prompt("Enter your name:", "Student");
+      if (name !== null && name.trim() !== "") {
+        document.getElementById("output").textContent = "Welcome, " + name + "!";
+      } else {
+        document.getElementById("output").textContent = "You cancelled or entered nothing.";
+      }
+    }
+
+    // 7. Custom user-defined display() function
+    function display(message) {
+      document.getElementById("output").textContent = message;
+    }
+
+    // 8. document.write() (Replaces the entire loaded page—for testing only)
+    function useDocumentWrite() {
+      document.write("<h2>document.write() replaced the whole page! Refresh to go back.</h2>");
+    }
+  </script>
+
+</body>
+</html>

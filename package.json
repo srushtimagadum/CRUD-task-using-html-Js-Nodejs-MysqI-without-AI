@@ -1,0 +1,27 @@
+{
+  "name": "crud-task-using-html-js-nodejs-mysqi-without-ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srushtimagadum/CRUD-task-using-html-Js-Nodejs-MysqI-without-AI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/srushtimagadum/CRUD-task-using-html-Js-Nodejs-MysqI-without-AI/issues"
+  },
+  "homepage": "https://github.com/srushtimagadum/CRUD-task-using-html-Js-Nodejs-MysqI-without-AI#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}
