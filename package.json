@@ -1,10 +1,10 @@
 {
   "name": "crud-task-using-html-js-nodejs-mysqi-without-ai",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "Single-page user CRUD application using HTML, JavaScript, Node.js, and MySQL",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --check server.js && node --check script.js",
     "start": "node server.js"
   },
   "repository": {

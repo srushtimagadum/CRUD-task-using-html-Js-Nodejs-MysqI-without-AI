@@ -3,27 +3,174 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CRUD Task Registration</title>
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>People Desk | User management</title>
     <style>
-      #responseMessage[data-status="success"] {
-        color: green;
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f5f7fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
       }
 
-      #responseMessage[data-status="error"] {
-        color: red;
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 64px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 42px; }
+      .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+      .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #5145e5; color: #fff; font-weight: 800; }
+      .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -0.03em; }
+      .brand-caption { display: block; margin-top: 2px; color: #7a8497; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+      .nav { display: flex; gap: 8px; padding: 5px; border: 1px solid #e8ebf2; border-radius: 12px; background: #fff; }
+      .nav button { padding: 9px 15px; border: 0; border-radius: 8px; background: transparent; color: #6b7487; font-size: 14px; font-weight: 650; }
+      .nav button[aria-current="page"] { background: #eeedff; color: #5145e5; }
+      .intro { margin: 0 0 26px; }
+      .eyebrow { margin: 0 0 8px; color: #6259dd; font-size: 12px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 36px); letter-spacing: -.045em; }
+      .subtitle { margin: 9px 0 0; color: #778196; font-size: 15px; }
+      .panel { padding: clamp(22px, 4vw, 34px); border: 1px solid #e8ebf2; border-radius: 18px; background: #fff; box-shadow: 0 12px 35px rgb(31 42 68 / 5%); }
+      .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+      .panel-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+      .panel-heading p { margin: 6px 0 0; color: #7a8497; font-size: 14px; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .field { display: grid; gap: 8px; }
+      .field label { color: #3f485a; font-size: 13px; font-weight: 650; }
+      .field input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid #dfe3ec; border-radius: 9px; outline: 0; background: #fff; color: #172033; transition: border-color .15s, box-shadow .15s; }
+      .field input::placeholder { color: #a6adba; }
+      .field input:focus { border-color: #756cf0; box-shadow: 0 0 0 3px rgb(81 69 229 / 12%); }
+      .field-hint { margin: -2px 0 0; color: #8992a3; font-size: 12px; }
+      .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
+      .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 700; transition: background .15s, border-color .15s; }
+      .button-primary { background: #5145e5; color: #fff; }
+      .button-primary:hover { background: #4338ca; }
+      .button-secondary { border-color: #e1e5ed; background: #fff; color: #586174; }
+      .button-secondary:hover { background: #f7f8fb; }
+      .button-danger { border-color: #f2d6d8; background: #fff; color: #bd3542; }
+      .button-danger:hover { background: #fff5f5; }
+      .button:disabled { cursor: wait; opacity: .65; }
+      .message { min-height: 22px; margin: 18px 0 0; color: #687286; font-size: 13px; }
+      .message[data-status="success"] { color: #16814e; }
+      .message[data-status="error"] { color: #c13943; }
+      .launch-notice { margin: -22px 0 28px; padding: 13px 16px; border: 1px solid #f2dba1; border-radius: 10px; background: #fff9e9; color: #735b1d; font-size: 13px; line-height: 1.5; }
+      .launch-notice a { color: #5145e5; font-weight: 700; }
+      .list-panel { padding: 0; overflow: hidden; }
+      .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; border-bottom: 1px solid #edf0f5; }
+      .list-heading h2 { margin: 0; font-size: 18px; }
+      .list-heading p { margin: 5px 0 0; color: #7a8497; font-size: 13px; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; text-align: left; }
+      th, td { padding: 15px 20px; border-bottom: 1px solid #edf0f5; white-space: nowrap; }
+      th { background: #fafbfe; color: #828b9d; font-size: 11px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+      td { color: #394356; font-size: 13px; }
+      tbody tr:last-child td { border-bottom: 0; }
+      .user-name { color: #202a3d; font-weight: 650; }
+      .row-actions { display: flex; gap: 8px; }
+      .row-actions .button { min-height: 33px; padding: 0 11px; font-size: 12px; }
+      .empty-cell { padding: 38px 20px; color: #838c9d; text-align: center; }
+      [hidden] { display: none !important; }
+      @media (max-width: 600px) {
+        .shell { width: min(100% - 28px, 1080px); padding-top: 24px; }
+        .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 32px; }
+        .nav { width: 100%; }
+        .nav button { flex: 1; }
+        .form-grid { grid-template-columns: 1fr; gap: 17px; }
+        .list-heading { padding: 20px; }
+        th, td { padding: 13px 15px; }
       }
     </style>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <form id="regId" onsubmit="return validateForm(event)">
-      <input type="text" name="firstName" id="firstName" placeholder="First name" required /><br />
-      <input type="text" name="lastName" id="lastName" placeholder="Last name" required /><br />
-      <input type="email" name="emailId" id="emailId" placeholder="Email address" required /><br />
-      <input type="password" name="password" id="password" placeholder="Password" required /><br />
-      <input type="submit" name="submit" id="submit" value="Submit" /><br />
-    </form>
-    <p id="responseMessage" aria-live="polite"></p>
-    <p><a href="user.html">View registered users</a></p>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="People Desk home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-name">People Desk<span class="brand-caption">Simple user management</span></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <button type="button" data-view="register" aria-current="page">Add a user</button>
+          <button type="button" data-view="users">Manage users</button>
+        </nav>
+      </header>
+      <p class="launch-notice" id="launchNotice" role="alert" hidden>
+        You opened this page as a local file, which cannot call the API. Start the backend with
+        <code>node server.js</code>, then <a href="http://localhost:3000/">open People Desk over HTTP</a>.
+      </p>
+
+      <section id="registerView" aria-labelledby="pageTitle">
+        <div class="intro">
+          <p class="eyebrow">User directory</p>
+          <h1 id="pageTitle">Create an account</h1>
+          <p class="subtitle">Add a person to your directory with their account details.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="formHeading">Personal details</h2>
+              <p id="formDescription">All fields are required to create an account.</p>
+            </div>
+          </div>
+          <form id="userForm" novalidate>
+            <input type="hidden" id="userId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="firstName">First name</label>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="100" placeholder="e.g. Alex" required />
+              </div>
+              <div class="field">
+                <label for="lastName">Last name</label>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="100" placeholder="e.g. Morgan" required />
+              </div>
+              <div class="field">
+                <label for="emailId">Email address</label>
+                <input id="emailId" name="emailId" type="email" autocomplete="email" maxlength="254" placeholder="alex@example.com" required />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required />
+                <p class="field-hint" id="passwordHint">Use at least 8 characters. Passwords are stored securely as hashes.</p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" id="submitButton" type="submit">Create user</button>
+              <button class="button button-secondary" id="cancelEdit" type="button" hidden>Cancel</button>
+            </div>
+            <p class="message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="usersView" aria-labelledby="usersTitle" hidden>
+        <div class="intro">
+          <p class="eyebrow">User directory</p>
+          <h1 id="usersTitle">Manage your users</h1>
+          <p class="subtitle">Review, update, or remove registered accounts.</p>
+        </div>
+        <div class="panel list-panel">
+          <div class="list-heading">
+            <div>
+              <h2>Registered users</h2>
+              <p id="userCount">Loading your directory...</p>
+            </div>
+            <button class="button button-secondary" id="refreshUsers" type="button">Refresh</button>
+          </div>
+          <p class="message" id="listMessage" role="status" aria-live="polite" hidden></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email address</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td class="empty-cell" colspan="3">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
